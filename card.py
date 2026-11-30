@@ -35,3 +35,10 @@ class ShoppingCart:
 
     def clear(self):
         self.items = []
+
+    def get_most_expensive_item(self):
+        """Return the name of the item with the highest unit price, or None if the cart is empty."""
+        if not self.items:
+            return None
+        max_item = max(self.items, key=lambda i: i["price"])
+        return max_item["name"]
