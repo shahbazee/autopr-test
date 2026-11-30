@@ -1,6 +1,13 @@
 class ShoppingCart:
-    def __init__(self):
+    def __init__(self, sticky=False):
         self.items = []
+        self.sticky = sticky
+
+    def set_sticky(self, sticky: bool):
+        """Enable or disable sticky mode.
+        When sticky mode is enabled, calling clear() will not remove items.
+        """
+        self.sticky = sticky
 
     def add_item(self, name, price, quantity=1):
         for item in self.items:
@@ -19,7 +26,7 @@ class ShoppingCart:
     def total(self):
         amount = 0
         for item in self.items:
-            amount += item["price"]
+            amount += item["price"] * item["quantity"]
         return amount
 
     def apply_discount(self, percent):
@@ -34,4 +41,5 @@ class ShoppingCart:
         return count
 
     def clear(self):
-        self.items = []
+        if not self.sticky:
+            self.items = []
