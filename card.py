@@ -35,3 +35,11 @@ class ShoppingCart:
 
     def clear(self):
         self.items = []
+
+def card(cart):
+    """Return a summary dictionary of the shopping cart."""
+    return {
+        "items": cart.items,
+        "total": cart.total(),
+        "item_count": cart.item_count(),
+    }
