@@ -11,10 +11,23 @@ class ShoppingCart:
             {"name": name, "price": price, "quantity": quantity}
         )
 
-    def remove_item(self, name):
-        self.items = [
-            item for item in self.items if item["name"] != name
-        ]
+    def remove_item(self, name, quantity=None):
+        # Find the item in the cart
+        for index, item in enumerate(self.items):
+            if item["name"] == name:
+                if quantity is None:
+                    # Remove the item completely
+                    del self.items[index]
+                    return
+                # Quantity provided
+                if quantity <= 0:
+                    raise ValueError("Quantity must be positive")
+                item["quantity"] -= quantity
+                if item["quantity"] <= 0:
+                    del self.items[index]
+                return
+        # Item not found
+        raise KeyError(name)
 
     def total(self):
         amount = 0
