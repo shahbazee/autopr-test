@@ -19,7 +19,7 @@ class ShoppingCart:
     def total(self):
         amount = 0
         for item in self.items:
-            amount += item["price"]
+            amount += item["price"] * item["quantity"]
         return amount
 
     def apply_discount(self, percent):
@@ -35,3 +35,16 @@ class ShoppingCart:
 
     def clear(self):
         self.items = []
+
+def calculate_receipt(cart: ShoppingCart, tax_rate: float = 0.0):
+    if cart.item_count() == 0:
+        raise ValueError("Cart is empty")
+    subtotal = cart.total()
+    tax = round(subtotal * tax_rate, 2)
+    grand_total = round(subtotal + tax, 2)
+    return {
+        "subtotal": round(subtotal, 2),
+        "tax": tax,
+        "grand_total": grand_total,
+        "items_count": cart.item_count(),
+    }
