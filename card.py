@@ -43,6 +43,10 @@ class ShoppingCart:
         self.items = []
 
 def calculate_receipt(cart: ShoppingCart, tax_rate: float = 0.0):
+    if not isinstance(cart, ShoppingCart):
+        raise TypeError("cart must be a ShoppingCart instance")
+    if not (0 <= tax_rate <= 1):
+        raise ValueError("tax_rate must be between 0 and 1")
     if not cart.items:
         raise ValueError("Cart is empty")
     subtotal = cart.total()
