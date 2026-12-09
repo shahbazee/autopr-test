@@ -17,6 +17,7 @@ class ShoppingCart:
         self.items = [item for item in self.items if item["name"] != name]
 
     def total(self):
+        """Calculate total price of all items in the cart."""
         amount = 0
         for item in self.items:
             amount += item["price"] * item["quantity"]
