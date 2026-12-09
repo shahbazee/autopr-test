@@ -26,3 +26,8 @@ def test_nonpositive_quantity_raises():
     cart = ShoppingCart()
     with pytest.raises(ValueError, match="Quantity must be positive"):
         cart.add_item("Apple", 1.0, quantity=0)
+
+def test_negative_quantity_raises():
+    cart = ShoppingCart()
+    with pytest.raises(ValueError, match="Quantity must be positive"):
+        cart.add_item("Apple", 1.0, quantity=-5)
