@@ -7,19 +7,15 @@ class ShoppingCart:
             if item["name"] == name:
                 item["quantity"] += quantity
                 return
-        self.items.append(
-            {"name": name, "price": price, "quantity": quantity}
-        )
+        self.items.append({"name": name, "price": price, "quantity": quantity})
 
     def remove_item(self, name):
-        self.items = [
-            item for item in self.items if item["name"] != name
-        ]
+        self.items = [item for item in self.items if item["name"] != name]
 
     def total(self):
         amount = 0
         for item in self.items:
-            amount += item["price"]
+            amount += item["price"] * item["quantity"]
         return amount
 
     def apply_discount(self, percent):
@@ -35,3 +31,17 @@ class ShoppingCart:
 
     def clear(self):
         self.items = []
+
+
+def calculate_receipt(cart: ShoppingCart, tax_rate: float = 0.0):
+    if not cart.items:
+        raise ValueError("Cart is empty")
+    subtotal = round(cart.total(), 2)
+    tax = round(subtotal * tax_rate, 2)
+    grand_total = round(subtotal + tax, 2)
+    return {
+        "subtotal": subtotal,
+        "tax": tax,
+        "grand_total": grand_total,
+        "items_count": cart.item_count(),
+    }
